@@ -1,0 +1,17 @@
+services:
+  backend:
+    container_name: pycore-backend
+    build: .
+    env_file:
+      - .env
+      
+    ports:
+      - "3023:3023"
+    volumes:
+      - .:/app
+    restart: unless-stopped
+    environment:
+      - LANG=en_US.UTF-8
+      - LC_ALL=en_US.UTF-8
+      - TZ=America/Lima
+
